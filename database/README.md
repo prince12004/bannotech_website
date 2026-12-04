@@ -1,0 +1,56 @@
+# Banno Technologies website: setup
+
+CodeIgniter 3 site with an admin panel. Tested on XAMPP for macOS with PHP 7.4 and MariaDB 10.4.
+
+## Install
+
+1. Copy the project to `htdocs/bannotechnologies`.
+2. Start Apache and MySQL in the XAMPP control panel.
+3. Import `database/bannotech.sql`, either in phpMyAdmin (Import tab; the file creates the `bannotech` database) or from a terminal:
+   `/Applications/XAMPP/xamppfiles/bin/mysql -uroot -P3307 -h127.0.0.1 < database/bannotech.sql`
+   Importing replaces the tables in an existing `bannotech` database. Export it first if it holds data you need.
+4. Check `application/config/database.php`. It is set to user `root`, empty password, database `bannotech`, **port 3307**. A default XAMPP install uses port 3306.
+5. Make `uploads/`, `application/logs/` and `application/cache/` writable by Apache.
+6. Apache needs `mod_rewrite` and `AllowOverride All`.
+
+## URLs and login
+
+| What | URL |
+|---|---|
+| Website | http://localhost/bannotechnologies/ |
+| Admin panel | http://localhost/bannotechnologies/admin |
+| phpMyAdmin | http://localhost/phpmyadmin |
+
+Admin login: `admin@gmail.com` / `Admin@123`. Change it under Edit Profile.
+
+To reset a forgotten password:
+
+`php index.php tools reset_password admin@gmail.com NewPassword`
+
+## Admin panel
+
+- **Contact Inquiries:** search, filter, view, change status, add follow-up notes, delete, export CSV.
+- **Blog:** posts, categories, images, publish or unpublish, comment moderation.
+- **Projects, Team, FAQ, Services, Testimonials:** add, edit, publish, delete.
+- **Pages:** Privacy Policy, Terms of Service, custom pages, SEO metadata.
+- **Website Content:** counters, process steps, scrolling text, technology logos.
+- **General Settings:** contact details, social links, home and about text.
+- **Subscribers:** newsletter sign-ups with CSV export.
+- **Sub Admins** (Super Admin only): create accounts and choose which sections each can open. Disabling an account or resetting its password signs it out.
+
+## Upgrading a database imported before sub admins were added
+
+Run this once in phpMyAdmin instead of re-importing, so existing data is kept:
+
+```sql
+ALTER TABLE tbl_login ADD permissions varchar(255) DEFAULT NULL, ADD deleted_at datetime DEFAULT NULL;
+```
+
+## Before going live
+
+- Change the admin password and set a database user with a password.
+- Add your domain to the allowed host pattern (`$bt_host`) in `application/config/config.php`. Other hosts fall back to `localhost`.
+- Set the `CI_ENV` environment variable to `production` to hide error details.
+- Serve over HTTPS.
+- Review the Privacy Policy and Terms of Service text.
+- Tighten permissions on `uploads/`, `application/logs/` and `application/cache/`.

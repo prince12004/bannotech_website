@@ -1,0 +1,13 @@
+<?php $this->load->view('home/partials/banner'); ?>
+<?php $this->load->view('home/partials/about_one'); ?>
+<?php $this->load->view('home/partials/service_one'); ?>
+<?php $this->load->view('home/partials/why_choose'); ?>
+<?php $this->load->view('home/partials/process_one'); ?>
+<?php $this->load->view('home/partials/sliding_text'); ?>
+<?php $this->load->view('home/partials/project_two'); ?>
+<?php $this->load->view('home/partials/counter_one'); ?>
+<?php $this->load->view('home/partials/team_two'); ?>
+<?php $this->load->view('home/partials/testimonial_two'); ?>
+<?php $this->load->view('home/partials/contact_one'); ?>
+<?php $this->load->view('home/partials/blog_one'); ?>
+<?php $this->load->view('home/partials/newsletter'); ?>

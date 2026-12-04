@@ -1,0 +1,169 @@
+@media(max-width:1200px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking_details_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking_top_section {
+        grid-template-columns: 1fr;
+    }
+
+
+    .dashboard_stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard_grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:992px) {
+
+    .sidebar {
+        left: -100%;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .close-btn {
+        display: flex;
+    }
+
+    .banno_col_4,
+    .banno_col_6,
+    .banno_col_3 {
+        width: 50%;
+    }
+   
+
+
+}
+
+/*============== mobile responsive===========*/
+
+@media(max-width:768px) {
+
+    .topbar {
+        width: 100%;
+        padding: 15px;
+        
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+    .banno_header{
+        flex-wrap: wrap;
+        padding: 18px 18px;
+    }
+
+    .dashboard_stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard_box {
+        padding: 22px;
+    }
+
+    .dashboard_table {
+        min-width: 700px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .banno_body {
+        padding: 25px;
+    }
+
+    .banno_col_4,
+    .banno_col_6,
+    .banno_col_3 {
+        width: 100%;
+    }
+
+    .banno_submit_btn {
+        width: 100%;
+    }
+
+    .banno_header_flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .banno_profile_wrapper{
+        grid-template-columns:1fr;
+        padding: 0px;
+    }
+    /*========== BOOKING DETAILS========*/
+
+    .booking_body {
+        padding: 20px;
+    }
+
+    .booking_header {
+        padding: 25px;
+    }
+
+    .booking_header h2 {
+        font-size: 24px;
+    }
+
+    .booking_details_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking_top_info h3 {
+        font-size: 28px;
+    }
+
+    .serach-header-action{
+        flex-direction: column;
+    }
+    .pagination-main{
+        flex-direction: column;
+    }
+
+
+
+
+}

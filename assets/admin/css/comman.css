@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f0f4ff;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 260px;
+    background: #fff;
+    border-right: 1px solid #eee;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    padding: 20px;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+    background: #009FE3;
+    color: #fff;
+    border-radius: 10px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: auto;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* ================= MENU ITEM ================= */
+
+.menu-item {
+    margin-bottom: 12px;
+}
+
+.menu-item>a,
+.menu-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 18px;
+    /* color: #555; */
+    color: #070d1a;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 10px;
+}
+
+.menu-item>a:hover,
+.menu-title:hover {
+    background: #009FE3;
+    color: #fff;
+}
+
+.menu-item.active>a,
+.menu-item.active .menu-title {
+    background: #009FE3;
+    color: #fff;
+}
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ================= SUBMENU ================= */
+
+.submenu {
+    display: none;
+    margin-top: 6px;
+    padding-left: 15px;
+}
+
+.submenu li {
+    margin-bottom: 8px;
+}
+
+.submenu li a {
+    display: block;
+    padding: 12px 16px;
+    color: #555;
+    transition: 0.3s;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.submenu li a:hover {
+    color: #009FE3;
+}
+
+.submenu li a.active-link {
+    color: #009FE3;
+    font-weight: 600;
+}
+
+.dropdown.open .submenu {
+    display: block;
+}
+
+.dropdown.open .arrow {
+    transform: rotate(180deg);
+}
+
+.arrow {
+    transition: 0.3s;
+}
+
+.main {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+    transition: 0.3s;
+}
+.errorText{
+    color: red;
+}
