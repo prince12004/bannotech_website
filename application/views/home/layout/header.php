@@ -250,7 +250,6 @@
                                         <?php endforeach; ?>
                                     </ul>
                                 </li>
-                                <li class="<?= in_array($page, array('team', 'team_details'), TRUE) ? 'current' : '' ?>"><a href="<?= base_url('team') ?>">Team</a></li>
                                 <li class="<?= in_array($page, array('projects', 'project_details'), TRUE) ? 'current' : '' ?>"><a href="<?= base_url('projects') ?>">Portfolio</a></li>
                                 <li class="<?= in_array($page, array('blog', 'blog_details'), TRUE) ? 'current' : '' ?>"><a href="<?= base_url('blog') ?>">Blog</a></li>
                                 <li class="<?= $page === 'contact' ? 'current' : '' ?>"><a href="<?= base_url('contact') ?>">Contact</a></li>

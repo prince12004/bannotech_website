@@ -11,14 +11,13 @@ class Welcome extends Public_Controller
     {
         $this->render('index', array(
             'bloglist' => $this->Data_model->blogs(3),
-            'team'     => $this->Data_model->team(),
             'projects' => array_slice($this->Data_model->projects(TRUE), 0, $this->limit_setting('home_projects_limit', 6)),
         ), 'home');
     }
 
     public function about()
     {
-        $this->render('about', array('heading' => 'About Us', 'team' => $this->Data_model->team()));
+        $this->render('about', array('heading' => 'About Us'));
     }
 
     public function blog()

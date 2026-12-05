@@ -25,7 +25,6 @@
                                     <h4 class="footer-widget__title">Quick links</h4>
                                     <ul class="footer-widget__links-list list-unstyled">
                                         <li><a href="<?= base_url('about') ?>">About Us</a></li>
-                                        <li><a href="<?= base_url('team') ?>">Meet Our Team</a></li>
                                         <li><a href="<?= base_url('projects') ?>">Our Projects</a></li>
                                         <li><a href="<?= base_url('faq') ?>">Help & FAQs</a></li>
                                         <li><a href="<?= base_url('contact') ?>">Contact Us</a></li>

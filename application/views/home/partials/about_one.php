@@ -108,10 +108,6 @@
                                             alt="about-one-client-img-1-3">
                                     </div>
                                 </li>
-                                <li>
-                                    <a href="<?= base_url('team') ?>" aria-label="Our team"><span
-                                            class="fas fa-plus"></span></a>
-                                </li>
                             </ul>
                             <p class="about-one__client-text"><span class="odometer"
                                     data-count="<?= (int) setting('clients_count') ?>">00</span><span

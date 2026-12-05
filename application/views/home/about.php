@@ -4,7 +4,6 @@
 <?php $this->load->view('home/partials/sliding_text'); ?>
 <?php $this->load->view('home/partials/process_one'); ?>
 <?php $this->load->view('home/partials/tech_stack'); ?>
-<?php $this->load->view('home/partials/team_two'); ?>
 <?php $this->load->view('home/partials/counter_two'); ?>
 <?php $this->load->view('home/partials/testimonial_two'); ?>
 <?php $this->load->view('home/partials/newsletter'); ?>

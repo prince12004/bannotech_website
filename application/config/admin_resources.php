@@ -14,6 +14,8 @@ $seo = array(
 );
 $order = array('label' => 'Display Order', 'type' => 'number', 'col' => 6, 'help' => 'Lower numbers show first.');
 $published = array('label' => 'Published (visible on website)', 'type' => 'checkbox', 'default' => 1, 'col' => 6);
+$team_published = $published;
+$team_published['default'] = 0;
 $icons = array('icon-complete', 'icon-costumer', 'icon-customer', 'icon-trophy', 'icon-rating', 'icon-award', 'icon-certified', 'icon-ux-design',
     'icon-social-media-marketing', 'icon-financial-risk', 'icon-financial', 'icon-promotion', 'icon-monitor', 'icon-software-development', 'icon-execution', 'icon-results');
 $icons = array_combine($icons, $icons);
@@ -50,7 +52,7 @@ $config['admin_resources'] = array(
     'projects' => array(
         'table' => 'projects', 'title' => 'Projects', 'singular' => 'Project', 'order' => array('sort_order' => 'ASC', 'id' => 'DESC'),
         'view_url' => 'project_details/{id}', 'name_field' => 'title',
-        'columns' => array('image' => 'Image', 'title' => 'Project Title', 'project_type' => 'Type', 'category_id' => 'Category', 'technologies' => 'Technologies', 'is_published' => 'Status'),
+        'columns' => array('image' => 'Image', 'title' => 'Project Title', 'project_type' => 'Type', 'category_id' => 'Category', 'technologies' => 'Technologies', 'sort_order' => 'Portfolio Order', 'is_published' => 'Status'),
         'fields' => array(
             'title'        => array('label' => 'Project Title', 'type' => 'text', 'rules' => 'required|max_length[255]'),
             'project_type' => array('label' => 'Project Type', 'type' => 'select', 'options' => array('Web' => 'Web', 'App' => 'App'), 'rules' => 'required', 'col' => 6),
@@ -62,7 +64,7 @@ $config['admin_resources'] = array(
             'image'        => array('label' => 'Project Image', 'type' => 'image', 'dir' => 'project', 'required' => TRUE),
             'description'  => array('label' => 'Short Description', 'type' => 'textarea', 'rules' => 'required|max_length[1000]'),
             'details'      => array('label' => 'Project Details', 'type' => 'editor'),
-            'sort_order'   => $order,
+            'sort_order'   => array('label' => 'Portfolio Display Order', 'type' => 'number', 'col' => 6, 'help' => 'Lower numbers appear first on the public portfolio.'),
             'show_on_home' => array('label' => 'Show on home page', 'type' => 'checkbox', 'default' => 1, 'col' => 6),
             'is_published' => $published,
         ),
@@ -92,7 +94,7 @@ $config['admin_resources'] = array(
             'twitter'     => array('label' => 'Twitter / X URL', 'type' => 'url', 'rules' => 'max_length[500]', 'col' => 6),
             'instagram'   => array('label' => 'Instagram URL', 'type' => 'url', 'rules' => 'max_length[500]', 'col' => 6),
             'pinterest'   => array('label' => 'Pinterest URL', 'type' => 'url', 'rules' => 'max_length[500]', 'col' => 6),
-            'sort_order'  => $order, 'is_published' => $published,
+            'sort_order'  => $order, 'is_published' => $team_published,
         ),
     ),
 
@@ -121,6 +123,7 @@ $config['admin_resources'] = array(
             'intro'        => array('label' => 'Introduction', 'type' => 'textarea', 'rules' => 'max_length[3000]'),
             'body'         => array('label' => 'More Details', 'type' => 'textarea', 'rules' => 'max_length[6000]', 'help' => 'Leave a blank line between paragraphs.'),
             'points'       => array('label' => 'Key Points', 'type' => 'textarea', 'help' => 'One point per line.'),
+            'image_section_title' => array('label' => 'Image Section Heading', 'type' => 'text', 'rules' => 'max_length[150]', 'help' => 'Optional heading shown above the service images.'),
             'box1_title'   => array('label' => 'Highlight 1 Title', 'type' => 'text', 'rules' => 'max_length[150]', 'col' => 6),
             'box2_title'   => array('label' => 'Highlight 2 Title', 'type' => 'text', 'rules' => 'max_length[150]', 'col' => 6),
             'box1_text'    => array('label' => 'Highlight 1 Text', 'type' => 'textarea', 'col' => 6),

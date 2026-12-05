@@ -46,6 +46,14 @@ Run this once in phpMyAdmin instead of re-importing, so existing data is kept:
 ALTER TABLE tbl_login ADD permissions varchar(255) DEFAULT NULL, ADD deleted_at datetime DEFAULT NULL;
 ```
 
+## Updating performance metrics and services
+
+For an existing database, run `update_social_media_service.sql` from phpMyAdmin or:
+
+`/Applications/XAMPP/xamppfiles/bin/mysql -uroot -P3307 -h127.0.0.1 bannotech < database/update_social_media_service.sql`
+
+This update preserves existing records, publishes the four performance metrics, and adds or updates the Social Media Management service. It is safe to run again.
+
 ## Before going live
 
 - Change the admin password and set a database user with a password.
