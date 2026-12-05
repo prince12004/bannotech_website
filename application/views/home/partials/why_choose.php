@@ -69,8 +69,7 @@
                         <div class="why-choose-one__client-active">
                             <div class="why-choose-one__client-count-box">
                                 <h3 class="odometer" data-count="<?= (int) setting('active_clients') ?>">00</h3>
-                                <span>K</span>
-                                <span>+</span>
+                                <span><?= e(setting('active_clients_suffix', '+')) ?></span>
                             </div>
                             <p class="why-choose-one__client-text"><?= e(setting('active_clients_label')) ?></p>
                         </div>

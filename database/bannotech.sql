@@ -120,7 +120,7 @@ CREATE TABLE `categories` (
 
 LOCK TABLES `categories` WRITE;
 /*!40000 ALTER TABLE `categories` DISABLE KEYS */;
-INSERT INTO `categories` VALUES (1,'blog','Digital Transformation','digital-transformation',1,1,1),(2,'blog','Software Development','software-development',2,1,1),(3,'blog','Business Technology','business-technology',3,1,1),(4,'project','Travel & Mobility','travel-mobility',4,1,1),(5,'project','Education','education',5,1,1),(6,'project','Food & Hospitality','food-hospitality',6,1,1),(7,'project','Business & Marketplace','business-marketplace',7,1,1),(8,'project','Health & Wellness','health-wellness',5,1,1);
+INSERT INTO `categories` VALUES (1,'blog','Digital Transformation','digital-transformation',1,1,1),(2,'blog','Software Development','software-development',2,1,1),(3,'blog','Business Technology','business-technology',3,1,1),(4,'project','Travel & Mobility','travel-mobility',4,1,1),(5,'project','Education','education',5,1,1),(6,'project','Food & Hospitality','food-hospitality',6,1,1),(7,'project','Business & Marketplace','business-marketplace',7,1,1),(8,'project','Health & Wellness','health-wellness',5,1,1),(9,'project','Sports & Recreation','sports-recreation',8,1,1),(10,'project','Services','services',9,1,1);
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -715,5 +715,26 @@ UNLOCK TABLES;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Remove confirmed test/dummy records from fresh installs.
+DELETE FROM `blog_comments` WHERE `message` IN ('tes', 'test', 'yes') OR `name` = 'Sumit Gupta';
+DELETE FROM `bloglist` WHERE `status` = 0 OR `blog_title` LIKE 'Lorem%' OR LOWER(TRIM(`Blog_content`)) = '<p>yes</p>';
+DELETE FROM `projects` WHERE `status` = 0 OR LOWER(TRIM(`title`)) IN ('yes', 'y') OR LOWER(TRIM(`description`)) IN ('test', 'tes');
+DELETE FROM `contact_enquiry` WHERE LOWER(TRIM(`subject`)) IN ('html', 'yes', 'test') OR LOWER(TRIM(`message`)) IN ('yes', 'test', 'html');
+DELETE FROM `team` WHERE `status` = 0 OR LOWER(TRIM(`name`)) = 'sumit gupta' OR LOWER(TRIM(`description`)) = 'ye';
+DELETE FROM `faq` WHERE LOWER(TRIM(`question`)) = 'q' OR LOWER(TRIM(`answer`)) = 'an';
+UPDATE `faq` SET `answer` = 'We offer functional, usability, performance, compatibility, regression, and basic security testing based on your project requirements.' WHERE `id` = 29;
+DELETE FROM `testimonials`;
+DELETE FROM `counters` WHERE `section` IN ('home', 'about');
+INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
+('address', 'Sector 4, Gaur City, Greater Noida, U.P. 201308'),
+('active_clients', '100'), ('active_clients_suffix', '+'), ('active_clients_label', 'Happy Clients'),
+('clients_count', '100'), ('clients_suffix', '+'), ('clients_label', 'Happy Clients')
+ON DUPLICATE KEY UPDATE `setting_value` = VALUES(`setting_value`);
+INSERT INTO `projects`
+(title, description, details, project_type, category_id, technologies, client_name, website_url, app_url, image, status, created_at, sort_order, show_on_home, is_published)
+VALUES
+('UDTTA', 'Official website for the Udupi District Table Tennis Association, promoting excellence in table tennis through competitive events, training, and community initiatives.', 'Built a modern association website for UDTTA to present the organization, table tennis activities, competitive events, training opportunities, and community news. The platform provides clear public information and a straightforward way for players and supporters to engage with the association.', 'Web', 9, 'Website Development, Events, Sports Community', 'Udupi District Table Tennis Association', 'https://www.udtta.org/', NULL, 'uploads/project/live-udtta-screenshot.png', 1, NOW(), 4, 1, 1);
+UPDATE `projects` SET `category_id` = 10 WHERE `title` = 'The Social Fixer';
 
 -- Dump completed

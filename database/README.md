@@ -54,6 +54,22 @@ For an existing database, run `update_social_media_service.sql` from phpMyAdmin 
 
 This update preserves existing records, publishes the four performance metrics, and adds or updates the Social Media Management service. It is safe to run again.
 
+## Removing confirmed dummy/test content
+
+For an existing database, run `cleanup_dummy_content.sql` from phpMyAdmin or:
+
+`/Applications/XAMPP/xamppfiles/bin/mysql -uroot -P3307 -h127.0.0.1 bannotech < database/cleanup_dummy_content.sql`
+
+This removes confirmed test or placeholder records and replaces the fake client counters with the live-domain “100+ Happy Clients” value.
+
+## Adding UDTTA to a new or existing database
+
+Run `add_udtta_project.sql` from phpMyAdmin or:
+
+`/Applications/XAMPP/xamppfiles/bin/mysql -uroot -P3307 -h127.0.0.1 bannotech < database/add_udtta_project.sql`
+
+The script is safe to run again, adds the **Sports & Recreation** portfolio category if needed, and publishes UDTTA under it.
+
 ## Before going live
 
 - Change the admin password and set a database user with a password.

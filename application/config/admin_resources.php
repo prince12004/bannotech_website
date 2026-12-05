@@ -239,7 +239,7 @@ $config['site_settings'] = array(
     'why' => array('title' => 'Why Choose Us', 'fields' => array(
         'why_title' => $t('Heading'), 'why_highlight' => $t('Highlighted Words'), 'why_text' => $t('Text', 'textarea'),
         'why_image1' => $img('Image 1'), 'why_image2' => $img('Image 2'), 'why_badge' => $t('Badge Text'),
-        'active_clients' => $t('Active Clients (thousands)', 'number'), 'active_clients_label' => $t('Active Clients Label'),
+        'active_clients' => $t('Happy Clients', 'number'), 'active_clients_suffix' => $t('Happy Clients Suffix'), 'active_clients_label' => $t('Happy Clients Label'),
     )),
     'sections' => array('title' => 'Other Sections', 'fields' => array(
         'cta_title' => $t('Home Enquiry Heading'), 'cta_highlight' => $t('Home Enquiry Highlighted Word'), 'cta_text' => $t('Home Enquiry Text', 'textarea'), 'cta_image' => $img('Home Enquiry Image'),

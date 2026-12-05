@@ -408,16 +408,14 @@ xs sidebar
   visibility: hidden;
   cursor: url(../images/icon/cross-out.png),
     pointer;
-  transform: translateX(-100%);
-  transition: background-color 0.5s ease;
-  transition: all 0.5s ease;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
   z-index: 99999;
 }
 
 .xs-sidebar-group.isActive .xs-overlay {
   opacity: .8;
   visibility: visible;
-  transform: translateX(0%);
+  transition: opacity 0.35s ease, visibility 0s;
 }
 
 .xs-sidebar-group .widget-heading {
@@ -461,18 +459,17 @@ xs sidebar
   overflow: hidden;
   overflow-y: auto;
   visibility: hidden;
-  opacity: 0;
+  opacity: 1;
   border-right: 5px solid rgba(var(--itzone-white-rgb), .50);
   transform: translateX(-100%);
-  transition: background-color 0.5s ease;
-  transition: all 0.5s ease;
+  transition: transform 0.45s ease, visibility 0s linear 0.45s;
 }
 
 .xs-sidebar-group.isActive .xs-sidebar-widget {
-  opacity: 1;
   visibility: visible;
   transform: translateX(0%);
   background-color: var(--itzone-white);
+  transition: transform 0.45s ease, visibility 0s;
 }
 
 .sidebar-textwidget {
@@ -482,17 +479,8 @@ xs sidebar
 .sidebar-widget-container {
   position: relative;
   top: 0px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-100%);
-  transition: background-color 0.5s ease;
-  transition: all 0.5s ease;
-}
-
-.xs-sidebar-group.isActive .sidebar-widget-container {
-  transform: translateX(0%);
-  visibility: visible;
   opacity: 1;
+  visibility: visible;
 }
 
 .xs-overlay {
@@ -1822,14 +1810,8 @@ xs sidebar
   width: 100vw;
   height: 100vh;
   z-index: 999;
-  -webkit-transform: translateX(-100%);
-  transform: translateX(-100%);
-  -webkit-transform-origin: left center;
-  transform-origin: left center;
-  -webkit-transition: visibility 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
-  transition: visibility 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
-  transition: transform 500ms ease 500ms, visibility 500ms ease 500ms;
-  transition: transform 500ms ease 500ms, visibility 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
+  -webkit-transition: visibility 0s linear 400ms;
+  transition: visibility 0s linear 400ms;
   visibility: hidden;
 }
 
@@ -1839,14 +1821,9 @@ xs sidebar
 }
 
 .mobile-nav__wrapper.expanded {
-  opacity: 1;
-  -webkit-transform: translateX(0%);
-  transform: translateX(0%);
   visibility: visible;
-  -webkit-transition: visibility 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
-  transition: visibility 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
-  transition: transform 500ms ease 0ms, visibility 500ms ease 0ms;
-  transition: transform 500ms ease 0ms, visibility 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
+  -webkit-transition: visibility 0s;
+  transition: visibility 0s;
 }
 
 .mobile-nav__overlay {
@@ -1856,40 +1833,37 @@ xs sidebar
   right: 0;
   bottom: 0;
   background-color: #000000;
-  opacity: 0.5;
+  opacity: 0;
   cursor: pointer;
+  transition: opacity 350ms ease;
+}
+
+.mobile-nav__wrapper.expanded .mobile-nav__overlay {
+  opacity: 0.5;
 }
 
 .mobile-nav__content {
   width: 300px;
   background-color: var(--itzone-white);
   z-index: 10;
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   height: 100%;
   overflow-y: auto;
   padding-top: 30px;
   padding-bottom: 30px;
   padding-left: 15px;
   padding-right: 15px;
-  opacity: 0;
-  visibility: hidden;
   -webkit-transform: translateX(-100%);
   transform: translateX(-100%);
-  -webkit-transition: opacity 500ms ease 0ms, visibility 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
-  transition: opacity 500ms ease 0ms, visibility 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
-  transition: opacity 500ms ease 0ms, visibility 500ms ease 0ms, transform 500ms ease 0ms;
-  transition: opacity 500ms ease 0ms, visibility 500ms ease 0ms, transform 500ms ease 0ms, -webkit-transform 500ms ease 0ms;
+  -webkit-transition: -webkit-transform 400ms ease;
+  transition: transform 400ms ease, -webkit-transform 400ms ease;
 }
 
 .mobile-nav__wrapper.expanded .mobile-nav__content {
-  opacity: 1;
-  visibility: visible;
   -webkit-transform: translateX(0);
   transform: translateX(0);
-  -webkit-transition: opacity 500ms ease 500ms, visibility 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
-  transition: opacity 500ms ease 500ms, visibility 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
-  transition: opacity 500ms ease 500ms, visibility 500ms ease 500ms, transform 500ms ease 500ms;
-  transition: opacity 500ms ease 500ms, visibility 500ms ease 500ms, transform 500ms ease 500ms, -webkit-transform 500ms ease 500ms;
 }
 
 .mobile-nav__content .logo-box {
