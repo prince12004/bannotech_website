@@ -60,12 +60,14 @@
                                 alt="why-choose-one-img-2">
                         </div>
                         <div class="why-choose-one__shape-1 rotate-me"></div>
+                        <?php if (trim((string) setting('why_badge')) !== ''): ?>
                         <div class="why-choose-one__cstomer-services">
                             <div class="why-choose-one__cstomer-services-bg float-bob-x"
                                 style="background-image: url(<?= base_url('assets/images/shapes/why-choose-one-cstomer-services-bg-shape.png') ?>);">
                             </div>
                             <h4><?= e(setting('why_badge')) ?></h4>
                         </div>
+                        <?php endif; ?>
                         <div class="why-choose-one__client-active">
                             <div class="why-choose-one__client-count-box">
                                 <h3 class="odometer" data-count="<?= (int) setting('active_clients') ?>">00</h3>

@@ -141,3 +141,27 @@
     window.addEventListener('load', measure);
     measure();
 })();
+
+/* Achievement cards: fade in and count up the first time they are seen. */
+(function () {
+    var cards = document.querySelectorAll('.bstats__card');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!cards.length || calm || !('IntersectionObserver' in window)) { return; }
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { return; }
+            observer.unobserve(entry.target);
+            entry.target.classList.add('is-in');
+            var el = entry.target.querySelector('.js-count');
+            var to = parseInt(el.getAttribute('data-to'), 10);
+            var start = null;
+            window.requestAnimationFrame(function step(time) {
+                start = start || time;
+                var p = Math.min((time - start) / 1100, 1);
+                el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) { window.requestAnimationFrame(step); }
+            });
+        });
+    }, { threshold: 0.35 });
+    cards.forEach(function (card) { card.classList.add('will-animate'); observer.observe(card); });
+})();

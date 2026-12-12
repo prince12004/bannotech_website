@@ -67,6 +67,7 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/responsive.css') ?>" />
     <link rel="stylesheet"
         href="<?= base_url('assets/css/site.css').'?v='.filemtime(FCPATH.'assets/css/site.css') ?>" />
+    <link rel="stylesheet" href="<?= base_url('assets/css/mobile.css').'?v='.filemtime(FCPATH.'assets/css/mobile.css') ?>" />
 </head>
 
 <body class="custom-cursor">
@@ -250,7 +251,7 @@
                                         href="<?= base_url('about') ?>">About</a></li>
                                 <li
                                     class="dropdown <?= in_array($page, array('services', 'service_details'), TRUE) ? 'current' : '' ?>">
-                                    <a href="<?= base_url('services') ?>">services</a>
+                                    <a href="<?= base_url('services') ?>">Services</a>
                                     <ul class="shadow-box">
                                         <li><a href="<?= base_url('services') ?>">Services</a></li>
                                         <?php foreach ($nav_services as $item): ?>

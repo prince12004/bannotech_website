@@ -1,4 +1,5 @@
 <?php $this->load->view('home/partials/banner'); ?>
+<?php $this->load->view('home/partials/achievements'); ?>
 <?php $this->load->view('home/partials/about_one'); ?>
 <?php $this->load->view('home/partials/service_one'); ?>
 <?php $this->load->view('home/partials/why_choose'); ?>
