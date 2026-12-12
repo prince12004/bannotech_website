@@ -23,12 +23,18 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$bt_host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
-// Accept localhost and private-network addresses (so phones on the same Wi-Fi work); anything else falls back to localhost.
-if ( ! preg_match('/^(localhost|127\.0\.0\.1|10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})(:\d{1,5})?$/', $bt_host)) {
-	$bt_host = 'localhost';
+// Live domain of the website (without www). Change it here if the site moves.
+$bt_live_domain = 'bannotechnologies.com';
+
+$bt_host = isset($_SERVER['HTTP_HOST']) ? strtolower($_SERVER['HTTP_HOST']) : '';
+$bt_is_local = (bool) preg_match('/^(localhost|127\.0\.0\.1|10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})(:\d{1,5})?$/', $bt_host);
+$bt_is_live = (bool) preg_match('/^(www\.)?'.preg_quote($bt_live_domain, '/').'$/', $bt_host);
+if ( ! $bt_is_local && ! $bt_is_live) {
+	// Unknown Host headers are never trusted.
+	$bt_host = stripos(__DIR__, 'xampp') !== FALSE ? 'localhost' : $bt_live_domain;
 }
-$bt_scheme = ( ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$bt_scheme = (( ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+	|| (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')) ? 'https' : 'http';
 $bt_path = rtrim(str_replace('\\', '/', dirname(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/bannotechnologies/index.php')), '/');
 $config['base_url'] = (PHP_SAPI === 'cli') ? 'http://localhost/bannotechnologies/' : $bt_scheme.'://'.$bt_host.$bt_path.'/';
 date_default_timezone_set('Asia/Kolkata');
@@ -411,7 +417,7 @@ $config['sess_regenerate_destroy'] = TRUE;
 $config['cookie_prefix']	= '';
 $config['cookie_domain']	= '';
 $config['cookie_path']		= '/';
-$config['cookie_secure']	= FALSE;
+$config['cookie_secure']	= ($bt_scheme === 'https');
 $config['cookie_httponly'] 	= TRUE;
 
 /*

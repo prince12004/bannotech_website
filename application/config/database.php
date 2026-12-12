@@ -73,12 +73,36 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+// XAMPP on your own computer is detected from the folder path; every other server is treated as live.
+$bt_local = stripos(__DIR__, 'xampp') !== FALSE;
+
+// LIVE SERVER: fill these in ON THE SERVER with the values from your hosting panel.
+// This file is tracked by git, so do not commit real passwords.
+$bt_db = array(
+	'hostname' => 'localhost',
+	'username' => 'LIVE_DB_USERNAME',
+	'password' => 'LIVE_DB_PASSWORD',
+	'database' => 'LIVE_DB_NAME',
+	'port'     => 3306,
+);
+
+// LOCAL XAMPP
+if ($bt_local) {
+	$bt_db = array(
+		'hostname' => 'localhost',
+		'username' => 'root',
+		'password' => '',
+		'database' => 'bannotech',
+		'port'     => 3307,
+	);
+}
+
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '',
-	'database' => 'bannotech',
+	'hostname' => $bt_db['hostname'],
+	'username' => $bt_db['username'],
+	'password' => $bt_db['password'],
+	'database' => $bt_db['database'],
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
@@ -93,5 +117,5 @@ $db['default'] = array(
 	'stricton' => FALSE,
 	'failover' => array(),
 	'save_queries' => TRUE,
-	'port'  => '3307'
+	'port'  => $bt_db['port']
 );

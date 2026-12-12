@@ -4,9 +4,42 @@ RewriteEngine On
 
 # Database dumps and hidden files are never served
 RewriteRule ^(database|application|system)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+# Serve the lighter WebP copy of an image when the browser supports it and the copy exists
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_FILENAME}.webp -f
+RewriteRule ^(.+)\.(jpe?g|png)$ $1.$2.webp [NC,T=image/webp,L]
 
 # Send everything that is not a real file or folder to CodeIgniter
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(jpe?g|png|webp)$">
+Header append Vary Accept
+</FilesMatch>
+</IfModule>
+
+# Let browsers keep static files so repeat visits are fast
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+ExpiresByType text/javascript "access plus 7 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType font/woff2 "access plus 30 days"
+ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/json
 </IfModule>

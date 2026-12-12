@@ -9,7 +9,7 @@ CodeIgniter 3 site with an admin panel. Tested on XAMPP for macOS with PHP 7.4 a
 3. Import `database/bannotech.sql`, either in phpMyAdmin (Import tab; the file creates the `bannotech` database) or from a terminal:
    `/Applications/XAMPP/xamppfiles/bin/mysql -uroot -P3307 -h127.0.0.1 < database/bannotech.sql`
    Importing replaces the tables in an existing `bannotech` database. Export it first if it holds data you need.
-4. Check `application/config/database.php`. It is set to user `root`, empty password, database `bannotech`, **port 3307**. A default XAMPP install uses port 3306.
+4. `application/config/database.php` uses the XAMPP settings (user `root`, empty password, database `bannotech`, **port 3307**) when the project path contains `xampp`. A default XAMPP install uses port 3306.
 5. Make `uploads/`, `application/logs/` and `application/cache/` writable by Apache.
 6. Apache needs `mod_rewrite` and `AllowOverride All`.
 
@@ -73,8 +73,9 @@ The script is safe to run again, adds the **Sports & Recreation** portfolio cate
 ## Before going live
 
 - Change the admin password and set a database user with a password.
-- Add your domain to the allowed host pattern (`$bt_host`) in `application/config/config.php`. Other hosts fall back to `localhost`.
-- Set the `CI_ENV` environment variable to `production` to hide error details.
+- Fill in the live database details in `application/config/database.php` **on the server**. Do not commit real passwords.
+- The live domain is `$bt_live_domain` in `application/config/config.php` (`bannotechnologies.com`).
+- Error details are hidden automatically outside XAMPP. Set `CI_ENV` only if you need to override that.
 - Serve over HTTPS.
 - Review the Privacy Policy and Terms of Service text.
 - Tighten permissions on `uploads/`, `application/logs/` and `application/cache/`.
