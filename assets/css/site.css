@@ -315,3 +315,36 @@
 @media (max-width: 991px) { .tcards { grid-template-columns: repeat(2, 1fr); } .testimonial-cards { padding: 80px 0; } }
 @media (max-width: 640px) { .tcards { grid-template-columns: 1fr; gap: 18px; } .testimonial-cards { padding: 60px 0; } .tcard { padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { .tcard, .tcard:hover { transition: none; transform: none; } }
+
+/* Phone fields in the chat popup and side panel: same look as the other inputs (the theme only styles text and email) */
+.chat-popup .chat-form .form-group input[type='tel'] {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 5px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .70);
+  padding: 10px 20px;
+  background-color: rgba(255, 255, 255, .10);
+  transition: all 500ms ease;
+}
+.xs-sidebar-group .content-inner .form-inner .form-group input[type='tel'] {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 50px;
+  font-size: 15px;
+  padding: 10px 20px;
+  color: rgba(var(--itzone-black-rgb), .70);
+  border: none;
+  border-radius: var(--itzone-bdr-radius);
+  outline: none;
+  transition: all 500ms ease;
+  background-color: rgb(107 99 99 / 15%);
+}
+
+/* Page loader: fade out on its own after about half a second instead of waiting for every image and script */
+.loader.js-preloader { animation: loader-out .25s ease .5s forwards; }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }

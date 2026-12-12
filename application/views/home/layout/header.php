@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,7 +10,8 @@
     <link rel="icon" href="<?= media(setting('favicon')) ?>" />
     <link rel="manifest" href="<?= base_url('assets/images/favicons/site.webmanifest') ?>" />
     <meta name="description" content="<?= e($meta['description']) ?>" />
-    <?php if (!empty($meta['keywords'])): ?><meta name="keywords" content="<?= e($meta['keywords']) ?>" /><?php endif; ?>
+    <?php if (!empty($meta['keywords'])): ?>
+    <meta name="keywords" content="<?= e($meta['keywords']) ?>" /><?php endif; ?>
     <meta property="og:title" content="<?= e($meta['title']) ?>" />
     <meta property="og:description" content="<?= e($meta['description']) ?>" />
 
@@ -65,7 +65,8 @@
     <!-- template styles -->
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>" />
     <link rel="stylesheet" href="<?= base_url('assets/css/responsive.css') ?>" />
-    <link rel="stylesheet" href="<?= base_url('assets/css/site.css').'?v='.filemtime(FCPATH.'assets/css/site.css') ?>" />
+    <link rel="stylesheet"
+        href="<?= base_url('assets/css/site.css').'?v='.filemtime(FCPATH.'assets/css/site.css') ?>" />
 </head>
 
 <body class="custom-cursor">
@@ -73,6 +74,13 @@
     <div class="custom-cursor__cursor"></div>
     <div class="custom-cursor__cursor-two"></div>
 
+    <!--Start Preloader-->
+    <div class="loader js-preloader">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <!--End Preloader-->
 
     <div class="chat-icon"><button type="button" class="chat-toggler"><i class="fa fa-comment"></i></button></div>
     <!--Chat Popup-->
@@ -90,7 +98,7 @@
                         <input type="email" name="email" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" name="phone" placeholder="Phone (optional)">
+                        <input type="tel" name="phone" placeholder="Phone Number *" required>
                     </div>
                     <div class="form-group">
                         <textarea name="message" placeholder="Your Text" required></textarea>
@@ -120,7 +128,8 @@
                     <div class="sidebar-info-contents">
                         <div class="content-inner">
                             <div class="logo">
-                                <a href="<?= base_url() ?>"><img src="<?= media(setting('logo')) ?>" width="220px" alt="<?= e(setting('site_name')) ?>" /></a>
+                                <a href="<?= base_url() ?>"><img src="<?= media(setting('logo')) ?>" width="220px"
+                                        alt="<?= e(setting('site_name')) ?>" /></a>
                             </div>
                             <div class="content-box">
                                 <h4>About Us</h4>
@@ -140,7 +149,7 @@
                                         <input type="email" name="email" placeholder="Email" required="">
                                     </div>
                                     <div class="form-group">
-                                        <input type="tel" name="phone" placeholder="Phone (optional)">
+                                        <input type="tel" name="phone" placeholder="Phone Number *" required>
                                     </div>
                                     <div class="form-group">
                                         <textarea name="message" placeholder="Message..." required=""></textarea>
@@ -174,7 +183,8 @@
                             <div class="thm-social-link1">
                                 <ul class="social-box list-unstyled">
                                     <?php foreach (array('social_facebook' => 'icon-facebook-app-symbol', 'social_twitter' => 'icon-twitter', 'social_linkedin' => 'icon-linkedin', 'social_instagram' => 'fab fa-instagram') as $key => $icon): if (setting($key) !== ''): ?>
-                                    <li><a href="<?= safe_url(setting($key)) ?>" target="_blank" rel="noopener"><i class="<?= $icon ?>" aria-hidden="true"></i></a></li>
+                                    <li><a href="<?= safe_url(setting($key)) ?>" target="_blank" rel="noopener"><i
+                                                class="<?= $icon ?>" aria-hidden="true"></i></a></li>
                                     <?php endif; endforeach; ?>
                                 </ul>
                             </div>
@@ -210,7 +220,8 @@
                             </div>
                         </li>
                     </ul>
-                    <?php if (trim((string) setting('welcome_text')) !== ''): ?><p class="main-menu__top-welcome-text"><?= e(setting('welcome_text')) ?></p><?php endif; ?>
+                    <?php if (trim((string) setting('welcome_text')) !== ''): ?><p class="main-menu__top-welcome-text">
+                        <?= e(setting('welcome_text')) ?></p><?php endif; ?>
                     <div class="main-menu__top-right">
                         <p class="main-menu__social-title">Follow Us On:</p>
                         <div class="main-menu__social">
@@ -219,22 +230,26 @@
                     </div>
                 </div>
             </div>
-            
-    
+
+
             <nav class="main-menu">
                 <div class="main-menu__wrapper">
                     <div class="main-menu__wrapper-inner">
                         <div class="main-menu__left">
                             <div class="main-menu__logo">
-                                <a href="<?= base_url() ?>"><img src="<?= media(setting('logo')) ?>" width="220px" alt="<?= e(setting('site_name')) ?>"></a>
+                                <a href="<?= base_url() ?>"><img src="<?= media(setting('logo')) ?>" width="220px"
+                                        alt="<?= e(setting('site_name')) ?>"></a>
                             </div>
                         </div>
                         <div class="main-menu__main-menu-box">
                             <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
                             <ul class="main-menu__list">
-                                <li class="<?= $page === 'index' ? 'current' : '' ?>"><a href="<?= base_url() ?>">Home</a></li>
-                                <li class="<?= $page === 'about' ? 'current' : '' ?>"><a href="<?= base_url('about') ?>">About</a></li>
-                                <li class="dropdown <?= in_array($page, array('services', 'service_details'), TRUE) ? 'current' : '' ?>">
+                                <li class="<?= $page === 'index' ? 'current' : '' ?>"><a
+                                        href="<?= base_url() ?>">Home</a></li>
+                                <li class="<?= $page === 'about' ? 'current' : '' ?>"><a
+                                        href="<?= base_url('about') ?>">About</a></li>
+                                <li
+                                    class="dropdown <?= in_array($page, array('services', 'service_details'), TRUE) ? 'current' : '' ?>">
                                     <a href="<?= base_url('services') ?>">services</a>
                                     <ul class="shadow-box">
                                         <li><a href="<?= base_url('services') ?>">Services</a></li>
@@ -243,11 +258,16 @@
                                         <?php endforeach; ?>
                                     </ul>
                                 </li>
-                                <li class="<?= in_array($page, array('projects', 'project_details'), TRUE) ? 'current' : '' ?>"><a href="<?= base_url('projects') ?>">Portfolio</a></li>
-                                <li class="<?= in_array($page, array('blog', 'blog_details'), TRUE) ? 'current' : '' ?>"><a href="<?= base_url('blog') ?>">Blog</a></li>
-                                <li class="<?= $page === 'contact' ? 'current' : '' ?>"><a href="<?= base_url('contact') ?>">Contact</a></li>
+                                <li
+                                    class="<?= in_array($page, array('projects', 'project_details'), TRUE) ? 'current' : '' ?>">
+                                    <a href="<?= base_url('projects') ?>">Portfolio</a></li>
+                                <li
+                                    class="<?= in_array($page, array('blog', 'blog_details'), TRUE) ? 'current' : '' ?>">
+                                    <a href="<?= base_url('blog') ?>">Blog</a></li>
+                                <li class="<?= $page === 'contact' ? 'current' : '' ?>"><a
+                                        href="<?= base_url('contact') ?>">Contact</a></li>
                             </ul>
-                            
+
                         </div>
                         <div class="main-menu__right">
                             <div class="main-menu__nav-sidebar-icon">

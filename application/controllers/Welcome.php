@@ -131,7 +131,7 @@ class Welcome extends Public_Controller
 
         $this->form_validation->set_rules('name', 'Name', 'trim|required|min_length[2]|max_length[100]');
         $this->form_validation->set_rules('email', 'Email', 'trim|required|valid_email|max_length[150]');
-        $this->form_validation->set_rules('phone', 'Phone number', 'trim|'.($short ? '' : 'required|').'callback__valid_phone');
+        $this->form_validation->set_rules('phone', 'Phone number', 'trim|required|callback__valid_phone');
         $this->form_validation->set_rules('subject', 'Subject', 'trim|'.($short ? '' : 'required|').'max_length[200]');
         $this->form_validation->set_rules('message', 'Message', 'trim|required|min_length[3]|max_length[3000]');
         $this->form_validation->set_error_delimiters('', '');

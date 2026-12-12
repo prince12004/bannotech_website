@@ -191,7 +191,7 @@
 
 <!-- template js -->
 <script src="<?= base_url('assets/js/script.js') ?>"></script>
-<script src="<?= base_url('assets/js/forms.js') ?>"></script>
+<script src="<?= base_url('assets/js/forms.js').'?v='.filemtime(FCPATH.'assets/js/forms.js') ?>"></script>
 </body>
 
 </html>

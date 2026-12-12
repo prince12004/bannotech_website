@@ -53,7 +53,7 @@
         Object.keys(rules).forEach(function (name) {
             var field = form.querySelector('[name="' + name + '"]');
             if (!field) { return; }
-            var text = rules[name](field.value.trim(), !short);
+            var text = rules[name](field.value.trim(), name === 'phone' || !short);
             setError(field, text);
             if (text && !first) { first = field; }
         });
