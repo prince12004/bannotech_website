@@ -33,7 +33,7 @@
                             <li><a href="<?= base_url('blog_details/'.$blog->id) ?>"><span class="fas fa-comments"></span> <?= (int) $blog->comment_count ?> Comments</a></li>
                         </ul>
                         <h3 class="blog-one__title-two"><a href="<?= base_url('blog_details/'.$blog->id) ?>"><?= e(trim($blog->blog_title)) ?></a></h3>
-                        <p class="blog-one__text-two"><?= summary($blog->excerpt ? e($blog->excerpt) : $blog->Blog_content, 35) ?></p>
+                        <p class="blog-one__text-two"><?= summary($blog->excerpt ? e($blog->excerpt) : $blog->Blog_content, 135) ?></p>
                         <div class="blog-one__btn-box-two"><a href="<?= base_url('blog_details/'.$blog->id) ?>" class="thm-btn">Read More <span class="fas fa-arrow-right"></span></a></div>
                     </div>
                 </div>

@@ -189,3 +189,22 @@
 
 /* Tablet header: keep the menu button next to the side-panel button on the right */
 @media (min-width: 768px) and (max-width: 1199px) { .main-menu__main-menu-box { position: static !important; transform: none !important; left: auto !important; margin-left: auto !important; margin-right: 18px !important; } }
+
+/* Blog swipe row: every post is its own slide, all the same height */
+@media (max-width: 767px) {
+    .blog-one .row > .col-xl-6 + .col-xl-6 { display: contents; }
+    .blog-one .row .blog-one__single-two { flex: 0 0 84%; max-width: 84%; height: auto; scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; padding: 14px !important; background: #fff; border-radius: 14px; box-shadow: 0 8px 26px rgba(15, 23, 42, .07); }
+    .blog-one .row .blog-one__img-two { width: 100% !important; max-width: none !important; flex: 0 0 auto; margin: 0 !important; }
+    .blog-one .row .blog-one__img-two img { width: 100% !important; height: 250px !important; object-fit: cover; }
+    .blog-one .row .blog-one__single, .blog-one .row .blog-one__content, .blog-one .row .blog-one__content-two { display: flex; flex-direction: column; align-items: flex-start; flex: 1 0 auto; margin: 0 !important; text-align: left; }
+    .blog-one .row .blog-one__single { height: 100%; }
+    .blog-one .row .blog-one__img { align-self: stretch; }
+    .blog-one .row .blog-one__content, .blog-one .row .blog-one__content-two { padding: 14px 4px 0 !important; box-shadow: none !important; }
+    .blog-one .row .blog-one__meta, .blog-one .row .blog-one__meta-two { justify-content: flex-start; flex-wrap: wrap; }
+    .blog-one .row .blog-one__btn-box, .blog-one .row .blog-one__btn-box-two { margin-top: auto !important; padding-top: 14px; }
+}
+@media (max-width: 359px) { .blog-one .row .blog-one__single-two { flex-basis: 90%; max-width: 90%; } }
+
+/* Summary on the small blog cards: 2 lines beside the image, 4 lines in the phone slides */
+.blog-one__text-two { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@media (max-width: 767px) { .blog-one .row .blog-one__text-two { -webkit-line-clamp: 4; margin-bottom: 0; } }
