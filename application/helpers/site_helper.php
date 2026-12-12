@@ -56,6 +56,25 @@ function whatsapp_url()
     return 'https://wa.me/'.$number.'?text='.rawurlencode('Hello '.setting('site_name').', I would like to know more about your services.');
 }
 
+/** Initials for a circular avatar: "Rahul Sharma" -> "RS", "Amit" -> "A". */
+function initials($name)
+{
+    $words = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY);
+    if ( ! $words) {
+        return '?';
+    }
+    $first = mb_strtoupper(mb_substr($words[0], 0, 1, 'UTF-8'), 'UTF-8');
+    $last = count($words) > 1 ? mb_strtoupper(mb_substr(end($words), 0, 1, 'UTF-8'), 'UTF-8') : '';
+    return $first.$last;
+}
+
+/** Avatar colour from a palette that suits the site theme; neighbouring cards get different colours. */
+function avatar_color($index)
+{
+    $palette = array('#0087c1', '#5b4fcf', '#0f9d8a', '#d9730d', '#0b5ea8', '#c2417c');
+    return $palette[((int) $index) % count($palette)];
+}
+
 function tel_href($phone)
 {
     return 'tel:'.preg_replace('/[^0-9+]/', '', (string) $phone);

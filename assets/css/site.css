@@ -296,3 +296,22 @@
 .about-one__client-details h5 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; white-space: nowrap; }
 .about-one__client-details p { margin: 0; font-size: 15px; line-height: 1.4; }
 @media (max-width: 359px) { .about-one__client-details h5 { white-space: normal; } }
+
+/* ---------- Testimonials: clean cards with initials avatars ---------- */
+.testimonial-cards { padding: 100px 0; }
+.tcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+.tcard { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(7, 13, 26, .08); border-radius: 16px; padding: 28px 26px 26px; box-shadow: 0 10px 30px rgba(7, 13, 26, .05); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.tcard:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 159, 227, .16); border-color: rgba(0, 159, 227, .35); }
+.tcard__quote { position: absolute; top: 24px; right: 24px; font-size: 26px; color: rgba(0, 159, 227, .16); transition: color .3s ease; }
+.tcard:hover .tcard__quote { color: rgba(0, 159, 227, .35); }
+.tcard__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding-right: 34px; }
+.tcard__avatar { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .02em; line-height: 1; box-shadow: 0 0 0 4px rgba(7, 13, 26, .05); }
+.tcard__name { margin: 0; font-size: 18px; line-height: 1.3; color: var(--itzone-black, #070d1a); }
+.tcard__role { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #6b7280; }
+.tcard__stars { display: flex; gap: 3px; margin-bottom: 12px; color: #f5a623; font-size: 14px; }
+.tcard__stars .is-off { color: #d5dae1; }
+.tcard__text { margin: 0; font-size: 16px; line-height: 1.7; color: #4b5563; }
+.tcards__note { margin: 26px 0 0; text-align: center; font-size: 14px; font-style: italic; color: #6b7280; }
+@media (max-width: 991px) { .tcards { grid-template-columns: repeat(2, 1fr); } .testimonial-cards { padding: 80px 0; } }
+@media (max-width: 640px) { .tcards { grid-template-columns: 1fr; gap: 18px; } .testimonial-cards { padding: 60px 0; } .tcard { padding: 24px 20px; } }
+@media (prefers-reduced-motion: reduce) { .tcard, .tcard:hover { transition: none; transform: none; } }

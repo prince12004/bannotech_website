@@ -134,11 +134,10 @@ $config['admin_resources'] = array(
 
     'testimonials' => array(
         'table' => 'testimonials', 'title' => 'Testimonials', 'singular' => 'Testimonial', 'name_field' => 'name',
-        'columns' => array('image' => 'Image', 'name' => 'Name', 'designation' => 'Designation', 'rating' => 'Rating', 'is_published' => 'Status'),
+        'columns' => array('name' => 'Name', 'designation' => 'Location', 'rating' => 'Rating', 'is_published' => 'Status'),
         'fields' => array(
             'name'        => array('label' => 'Client Name', 'type' => 'text', 'rules' => 'required|max_length[150]', 'col' => 6),
-            'designation' => array('label' => 'Designation / Company', 'type' => 'text', 'rules' => 'max_length[200]', 'col' => 6),
-            'image'       => array('label' => 'Photo', 'type' => 'image', 'dir' => 'testimonials'),
+            'designation' => array('label' => 'Location (optional, city only)', 'type' => 'text', 'rules' => 'max_length[200]', 'col' => 6),
             'message'     => array('label' => 'Testimonial', 'type' => 'textarea', 'rules' => 'required|max_length[2000]'),
             'rating'      => array('label' => 'Stars', 'type' => 'select', 'options' => array(5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1'), 'rules' => 'required', 'col' => 6),
             'sort_order'  => $order, 'is_published' => $published,
@@ -249,6 +248,7 @@ $config['site_settings'] = array(
         'contact_success_message' => $t('Contact Form Success Message', 'textarea'),
         'comments_require_approval' => $t('Hold new blog comments for approval', 'checkbox'),
         'home_projects_limit' => $t('Project cards on Home page (3 to 48)', 'number'),
+        'testimonials_note' => $t('Small note under Testimonials (for example "Sample reviews for demonstration."; leave empty once the reviews are verified customer feedback)'),
         'projects_page_limit' => $t('Project cards loaded at a time on Portfolio page while scrolling (3 to 48)', 'number'),
     )),
 );
