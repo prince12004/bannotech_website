@@ -23,7 +23,7 @@
 
 /* ---------- 2. Tablet and below ---------- */
 @media (max-width: 1024px) {
-    .about-one, .service-one, .why-choose-one, .process-one, .project-two, .counter-one, .counter-two, .testimonial-cards, .contact-one, .contact-three, .blog-one, .newsletter-one, .newsletter-two, .services-page, .service-details, .portfolio-section, .pdetail, .team-page, .team-two, .team-details, .blog-page, .blog-details, .contact-info, .contact-page, .faq-page, .cms-page, .tech-stacks-container { padding-top: 70px !important; padding-bottom: 70px !important; }
+    .about-one, .service-one, .why-choose-one, .process-one, .project-two, .counter-one, .counter-two, .testimonial-cards, .contact-one, .contact-three, .blog-one, .newsletter-one, .newsletter-two, .services-page, .service-details, .portfolio-section, .pdetail, .team-page, .team-two, .team-details, .blog-page, .blog-details, .contact-info, .contact-page, .faq-page, .cms-page, .tech-stacks-container { padding-top: 40px !important; padding-bottom: 40px !important; }
     .page-header__inner { padding: 64px 0 !important; }
     .page-header__inner h2, .page-header__inner h3 { font-size: clamp(28px, 6vw, 44px) !important; line-height: 1.2 !important; }
     input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; } /* stops iPhone zooming into fields */
@@ -42,7 +42,7 @@
     .page-wrapper .container { width: 100%; max-width: 100%; padding-left: 18px; padding-right: 18px; }
 
     /* Vertical rhythm */
-    .about-one, .service-one, .why-choose-one, .process-one, .project-two, .counter-one, .counter-two, .testimonial-cards, .contact-one, .contact-three, .blog-one, .newsletter-one, .newsletter-two, .services-page, .service-details, .portfolio-section, .pdetail, .team-page, .team-two, .team-details, .blog-page, .blog-details, .contact-info, .contact-page, .faq-page, .cms-page, .tech-stacks-container { padding-top: 48px !important; padding-bottom: 48px !important; }
+    .about-one, .service-one, .why-choose-one, .process-one, .project-two, .counter-one, .counter-two, .testimonial-cards, .contact-one, .contact-three, .blog-one, .newsletter-one, .newsletter-two, .services-page, .service-details, .portfolio-section, .pdetail, .team-page, .team-two, .team-details, .blog-page, .blog-details, .contact-info, .contact-page, .faq-page, .cms-page, .tech-stacks-container { padding-top: 32px !important; padding-bottom: 32px !important; }
     .section-title { margin-bottom: 26px !important; }
     .section-title__tagline { font-size: 13px !important; letter-spacing: .06em; }
     .section-title__title { font-size: clamp(23px, 6.6vw, 30px) !important; line-height: 1.25 !important; }

@@ -89,29 +89,9 @@
                         </div>
                         <?php endif; ?>
                         <div class="about-one__client-box">
-                            <ul class="about-one__client-box-img-list list-unstyled">
-                                <li>
-                                    <div class="about-one__client-box-img">
-                                        <img src="<?= base_url('assets/images/resources/about-one-client-img-1-1.jpg') ?>"
-                                            alt="about-one-client-img-1-1">
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="about-one__client-box-img">
-                                        <img src="<?= base_url('assets/images/resources/about-one-client-img-1-2.jpg') ?>"
-                                            alt="about-one-client-img-1-2">
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="about-one__client-box-img">
-                                        <img src="<?= base_url('assets/images/resources/about-one-client-img-1-3.jpg') ?>"
-                                            alt="about-one-client-img-1-3">
-                                    </div>
-                                </li>
-                            </ul>
                             <p class="about-one__client-text"><span class="odometer"
                                     data-count="<?= (int) setting('clients_count') ?>">00</span><span
-                                    class="about-one__client-text-letter"><?= e(setting('clients_suffix')) ?></span>
+                                    class="about-one__client-text-letter"><?= e(setting('clients_suffix')) ?></span><br>
                                 <?= e(setting('clients_label')) ?></p>
                         </div>
                         <div class="about-one__experience-box">
